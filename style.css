@@ -373,3 +373,10 @@ body{--bn:clamp(1.3rem,2vw,1.75rem)}
 .co-slides img.slides-fallback{display:none}
 .co-slides.no-js canvas{display:none}
 .co-slides.no-js img.slides-fallback{display:block}
+
+/* Territory: text Reality + investice (2. 12. 2026) */
+.tpt{margin:1.2rem 0 1.4rem}
+.tpt p{margin:0 0 .8rem}
+.tpt b{color:#232841;font-weight:700}
+.tpt-c{text-align:center}
+.tpt-j{text-align:justify;hyphens:auto}
