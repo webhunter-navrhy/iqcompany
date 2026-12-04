@@ -83,11 +83,11 @@
   }
 
   // Odjíždíme: fotky se nahodile střídají, přechod = jemný chaotický rozpad po kostičkách (bez rámečku)
-  const sc = document.getElementById('slides');
+  const slideshow = (id, srcs, seq) => {
+  const sc = document.getElementById(id);
   if (sc && sc.getContext) {
     const fig = sc.parentElement;
-    const names = ['wing', 'boat', 'cabin', 'ferry', 'hat', 'wagon'];
-    const imgs = names.map(n => { const i = new Image(); i.src = 'assets/odj-' + n + '.jpg'; return i; });
+    const imgs = srcs.map((n, k) => { const i = new Image(); if (k === 0 || seq === false) i.src = n; else addEventListener('load', () => { i.src = n; }); return i; });
     const ctx = sc.getContext('2d');
     let W = 0, H = 0, cur = 0, nxt = -1, tiles = [], t0 = 0, busy = false, cols = 1, rows = 1;
     const mk = document.createElement('canvas'), mx = mk.getContext('2d');
@@ -123,7 +123,7 @@
     const change = () => {
       if (!document.hidden && !busy && imgs.every(i => i.complete && i.naturalWidth)) {
         const r = r2 => Math.floor(Math.random() * r2);
-        do { nxt = r(imgs.length); } while (nxt === cur);
+        if (seq) nxt = (cur + 1) % imgs.length; else do { nxt = r(imgs.length); } while (nxt === cur);
         cols = Math.ceil(W / (T * (W / 600))); rows = Math.ceil(H / (T * (W / 600)));
         mk.width = cols; mk.height = rows;
         tiles = Array.from({ length: cols * rows }, () => Math.random());
@@ -135,4 +135,7 @@
     addEventListener('resize', () => { if (!busy) size(); });
     setTimeout(change, 3500);
   } else if (sc) sc.parentElement.classList.add('no-js');
+  };
+  slideshow('slides', ['wing', 'boat', 'cabin', 'ferry', 'hat', 'wagon'].map(n => 'assets/odj-' + n + '.jpg'), false);
+  slideshow('slides-ed', Array.from({ length: 12 }, (_, i) => 'assets/ed-' + (i + 1) + '.jpg'), true);
 })();
