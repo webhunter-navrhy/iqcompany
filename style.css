@@ -380,3 +380,4 @@ body{--bn:clamp(1.3rem,2vw,1.75rem)}
 .tpt b{color:#232841;font-weight:700}
 .tpt-c{text-align:center}
 .tpt-j{text-align:justify;hyphens:auto}
+.tpt .smajl{display:inline-block;vertical-align:-.18em;color:#232841}
