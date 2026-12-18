@@ -138,4 +138,5 @@
   };
   slideshow('slides', ['wing', 'boat', 'cabin', 'ferry', 'hat', 'wagon'].map(n => 'assets/odj-' + n + '.jpg'), false);
   slideshow('slides-ed', Array.from({ length: 12 }, (_, i) => 'assets/ed-' + (i + 1) + '.jpg'), true);
+  slideshow('slides-dron', Array.from({ length: 14 }, (_, i) => 'assets/dr-' + (i + 1) + '.jpg'), true);
 })();
