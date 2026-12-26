@@ -379,5 +379,7 @@ body{--bn:clamp(1.3rem,2vw,1.75rem)}
 .tpt p{margin:0 0 .8rem}
 .tpt b{color:#232841;font-weight:700}
 .tpt-c{text-align:center}
-.tpt-j{text-align:justify;hyphens:auto}
+.tpt-j{text-align:justify;-webkit-hyphens:none;hyphens:none}
+@media (max-width:820px){.tpt-j{text-align:left}}
+.card .cap{line-height:1.7}
 .tpt .smajl{display:inline-block;vertical-align:-.18em;color:#232841}
