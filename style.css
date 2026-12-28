@@ -114,7 +114,7 @@ b{font-weight:500}
 .card:nth-child(2) .cap{color:#093024}
 .card:nth-child(2) .cap{font-size:clamp(.66rem,.9vw,.8rem);letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:rgba(243,240,232,.85)}
 .quo{margin-top:calc(-1 * clamp(1.2rem,3.4vh,2.4rem));position:relative;z-index:2;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:1.1rem}
-.quo img{width:clamp(76px,7vw,104px);height:auto}
+.quo img{width:clamp(38px,3.5vw,52px);height:auto}
 body.bez-kontury .card{box-shadow:0 30px 50px -34px rgba(5,29,21,.55)}
 
 /* ═══ SECTION HEAD ═══ */
